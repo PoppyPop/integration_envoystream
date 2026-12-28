@@ -68,13 +68,10 @@ and you are encouraged to add new ones.
 You can run the tests using the following commands from the root folder:
 
 ```bash
-# Create a virtual environment
-python3 -m venv venv
-source venv/bin/activate
-# Install requirements
-pip install -r requirements_test.txt
+# Install dependencies, including the dev group with pytest and friends
+uv sync --group dev
 # Run tests and get a summary of successes/failures and code coverage
-pytest --durations=10 --cov-report term-missing --cov=custom_components.envoystream tests
+uv run pytest --durations=10 --cov-report term-missing --cov=custom_components.envoystream tests
 ```
 
 If any of the tests fail, make the necessary changes to the tests as part of
